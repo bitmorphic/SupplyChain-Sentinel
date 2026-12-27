@@ -17,7 +17,7 @@ Follow these exact steps in order so each layer builds cleanly on the last:
 
 - [ ] **Phase 4 — Seed PostgreSQL & Vector Store**
   - Run `python -m app.database.seed`.
-  - Verify demo admin login: `admin@sentinel.local` / `SentinelAdmin123!`.
+  - Verify demo admin login: `admin@sentinel.example.com` / `SentinelAdmin123!`.
   - Note: first run downloads `all-MiniLM-L6-v2` (~90 MB) to embed the 3 sample markdown reports into `pgvector`.
 
 - [ ] **Phase 5 — Verify Backend API & Tests**

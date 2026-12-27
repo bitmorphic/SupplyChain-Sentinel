@@ -1,6 +1,6 @@
 """
 Idempotent PostgreSQL seed script populating SupplyChain Sentinel with:
-- Demo admin user (admin@sentinel.local / SentinelAdmin123!)
+- Demo admin user (admin@sentinel.example.com / SentinelAdmin123!)
 - 14 realistic synthetic suppliers across 5 regions & 3 tiers
 - Dependency edges creating realistic single points of failure (SPOFs)
 - 20 inventory SKUs + 45 days of movements (with realistic demand spikes)
@@ -60,17 +60,17 @@ def seed_all() -> None:
 
     try:
         # 1. Admin demo user
-        if not db.query(User).filter(User.email == "admin@sentinel.local").first():
+        if not db.query(User).filter(User.email == "admin@sentinel.example.com").first():
             db.add(
                 User(
-                    email="admin@sentinel.local",
+                    email="admin@sentinel.example.com",
                     full_name="Sentinel Admin",
                     hashed_password=hash_password("SentinelAdmin123!"),
                     role="admin",
                 )
             )
             db.commit()
-            logger.info("Created demo user: admin@sentinel.local / SentinelAdmin123!")
+            logger.info("Created demo user: admin@sentinel.example.com / SentinelAdmin123!")
 
         # 2. Suppliers
         if db.query(Supplier).count() == 0:

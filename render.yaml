@@ -1,5 +1,5 @@
 # Render Blueprint for SupplyChain Sentinel Backend + Managed PostgreSQL
-# EXPLORE / EXTEND: Update CORS_ORIGINS with your deployed Vercel domain.
+# EXPLORE / EXTEND: Set CORS_ORIGINS to your deployed frontend origin (exact URL, no trailing slash, comma-separated for multiple).
 services:
   - type: web
     name: supplychain-sentinel-api

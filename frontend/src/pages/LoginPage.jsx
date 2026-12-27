@@ -6,7 +6,7 @@ import { useAuth } from '../hooks/useAuth';
 export default function LoginPage() {
   const [mode, setMode] = useState('login');
   const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('admin@sentinel.local');
+  const [email, setEmail] = useState('admin@sentinel.example.com');
   const [password, setPassword] = useState('SentinelAdmin123!');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -109,7 +109,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-5 rounded-lg bg-slate-50 p-3 text-[11px] text-slate-500">
-          Seeded demo account: <span className="font-mono text-slate-700">admin@sentinel.local</span> /{' '}
+          Seeded demo account: <span className="font-mono text-slate-700">admin@sentinel.example.com</span> /{' '}
           <span className="font-mono text-slate-700">SentinelAdmin123!</span>
         </p>
       </div>
