@@ -118,6 +118,11 @@ def list_documents(db: Session = Depends(get_db), _user=Depends(get_current_user
     return [DocumentOut.model_validate(d) for d in docs]
 
 
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB upload cap prevents memory DoS
+MAX_RAW_TEXT_CHARS = 200_000
+ALLOWED_UPLOAD_EXTENSIONS = {".pdf", ".md", ".txt", ".csv", ".log"}
+
+
 @rag_router.post("/documents", response_model=DocumentOut, status_code=status.HTTP_202_ACCEPTED)
 async def upload_document(
     background_tasks: BackgroundTasks,
@@ -134,7 +139,17 @@ async def upload_document(
         suffix = "." + \
             file.filename.split(
                 ".")[-1].lower() if file.filename and "." in file.filename else ".txt"
-        data = await file.read()
+        if suffix not in ALLOWED_UPLOAD_EXTENSIONS:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Unsupported file type '{suffix}'. Allowed: {', '.join(sorted(ALLOWED_UPLOAD_EXTENSIONS))}.",
+            )
+        data = await file.read(MAX_UPLOAD_BYTES + 1)
+        if len(data) > MAX_UPLOAD_BYTES:
+            raise HTTPException(
+                status_code=413,
+                detail=f"File exceeds maximum allowed size of {MAX_UPLOAD_BYTES // (1024 * 1024)} MB.",
+            )
         if suffix == ".pdf":
             import tempfile
             from pathlib import Path
@@ -153,6 +168,11 @@ async def upload_document(
             extracted = clean_text(data.decode("utf-8", errors="ignore"))
         source_name = file.filename or source_name
     elif raw_text:
+        if len(raw_text) > MAX_RAW_TEXT_CHARS:
+            raise HTTPException(
+                status_code=413,
+                detail=f"raw_text exceeds maximum length of {MAX_RAW_TEXT_CHARS} characters.",
+            )
         extracted = clean_text(raw_text)
     else:
         raise HTTPException(

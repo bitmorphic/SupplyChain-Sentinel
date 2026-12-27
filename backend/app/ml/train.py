@@ -223,13 +223,13 @@ def train_all() -> dict:
             metrics["recall"],
         )
 
-    # Select winner by held-out ROC-AUC (EXPLORE: try optimizing PR-AUC or F2 for recall)
-    best_entry = max(results, key=lambda m: m["roc_auc"])
+    # Select winner strictly by training-set CV ROC-AUC so X_test stays unbiased
+    best_entry = max(results, key=lambda m: m["cv_roc_auc_mean"])
     best_name = best_entry["model"]
     best_pipeline = fitted[best_name]
 
-    # Global SHAP on up to 300 held-out test rows
-    shap_sample = X_test.iloc[: min(300, len(X_test))]
+    # Global SHAP & background reference sample strictly from X_train (no test leakage)
+    shap_sample = X_train.iloc[: min(300, len(X_train))]
     global_importance = compute_global_shap(best_pipeline, shap_sample)
 
     models_dir: Path = settings.models_path

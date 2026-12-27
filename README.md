@@ -9,6 +9,17 @@ Full-stack supply chain risk intelligence platform combining **FastAPI + Postgre
 - **ML & XAI:** Offline-trained Logistic Regression / Random Forest / XGBoost comparison pipeline, saved `joblib` artifacts, runtime `TreeExplainer` / `LinearExplainer` SHAP attribution.
 - **RAG:** LangChain text splitting → `all-MiniLM-L6-v2` embeddings → `pgvector` cosine + keyword hybrid retrieval → grounded API LLM synthesis (gracefully falls back to `retrieval_only` mode when no LLM key is configured).
 
+## Documentation & Interview Prep
+- **Full Interview Overview:** [`PROJECT.md`](./PROJECT.md)
+- **Focused Prep Guides:**
+  - [01 — Backend Deep Dive](./docs/interview/01_BACKEND.md)
+  - [02 — Frontend Deep Dive](./docs/interview/02_FRONTEND.md)
+  - [03 — AI, ML & Hybrid RAG](./docs/interview/03_AI_ML_RAG.md)
+  - [04 — Features & Scope](./docs/interview/04_FEATURES_AND_SCOPE.md)
+  - [05 — Future Scope (Roadmap to 9+/10)](./docs/interview/05_FUTURE_SCOPE.md)
+  - [06 — Errors Encountered & Debugging Stories](./docs/interview/06_ERRORS_AND_DEBUGGING.md)
+- **Technical Specs:** [`ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`API_REFERENCE.md`](./docs/API_REFERENCE.md) · [`DATABASE_SCHEMA.md`](./docs/DATABASE_SCHEMA.md) · [`ML_METHODOLOGY.md`](./docs/ML_METHODOLOGY.md)
+
 ## Quick Start
 See [`ASSEMBLY_CHECKLIST.md`](./ASSEMBLY_CHECKLIST.md) for the exact step-by-step build order, and the companion PDF manual for the thorough architecture and file-by-file code walkthrough.
 

@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.cache import app_cache
-from app.core.security import get_current_user
+from app.core.security import get_current_user, require_admin
 from app.database.session import get_db
 from app.models.disruption import DisruptionEvent
 from app.models.supplier import RiskPrediction, Supplier
@@ -126,7 +126,7 @@ def update_supplier(
 def delete_supplier(
     supplier_id: int,
     db: Session = Depends(get_db),
-    _user=Depends(get_current_user),
+    _user=Depends(require_admin),
 ):
     supplier = db.query(Supplier).filter(Supplier.id == supplier_id).first()
     if not supplier:

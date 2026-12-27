@@ -25,6 +25,14 @@ async def lifespan(_app: FastAPI):
     configure_logging()
     settings = get_settings()
     logger.info("Starting %s v%s (%s)", settings.APP_NAME, settings.APP_VERSION, settings.ENVIRONMENT)
+    if (
+        settings.ENVIRONMENT.lower() == "production"
+        and settings.SECRET_KEY == "dev-only-insecure-secret-replace-in-env"
+    ):
+        raise RuntimeError(
+            "Refusing to start in production with the default insecure SECRET_KEY. "
+            "Set a strong random SECRET_KEY environment variable."
+        )
     # Pre-load saved ML artifact ONCE on startup (never retrain per request)
     risk_model_service.load()
     yield
